@@ -1,0 +1,72 @@
+<IfModule mod_rewrite.c>
+ RewriteEngine on
+  
+# RewriteCond %{HTTPS} off 
+# RewriteRule (.*) https://triumphbulls.com%{REQUEST_URI}
+  
+ 
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+  RewriteRule ^(.*)$ $1.php
+  
+RewriteCond %{REQUEST_FILENAME}\.htm -f	
+  RewriteRule ^(.*)$ $1.htm
+
+RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.*)$ $1.html
+
+
+#RewriteCond %{REQUEST_URI} ^(.+)/$
+#RewriteRule ^ %1 [R=301,L]
+
+
+
+    RewriteRule    ^home/?$ index.php[NC,L]
+
+
+    RewriteRule    ^contact-us/?$ contact-us.php [NC,L] 
+   	RewriteRule    ^our-achievements/?$ achievements-inner.php [NC,L]
+  	RewriteRule    ^advisory-on-youtube/?$  advisory-inner [NC,L] 
+    RewriteRule    ^subscription-plans/?$  all_plan [NC,L]  
+   	RewriteRule    ^client-testimonial/?$  testimonial-inner [NC,L]  
+  	RewriteRule    ^our-blogs/?$  all_blog [NC,L]
+  	RewriteRule    ^about-us/?$  about_inner [NC,L]
+  
+  	RewriteRule    ^buyPlan/?$  controllers/buyPlan [NC,L]
+  	RewriteRule    ^apply-coupon/?$  controllers/apply_coupon_ctrl [NC,L]
+  	RewriteRule    ^fetchPanData/?$  controllers/fetchPanData_ctrl [NC,L]
+   	RewriteRule    ^panConfirm/?$  controllers/panConfirm_ctrl [NC,L]
+   	RewriteRule    ^submit-kyc/?$  controllers/submit-kyc-ctrl [NC,L]
+   	RewriteRule    ^TnC_checked/?$  controllers/TnC_checked_ctrl [NC,L]
+  	RewriteRule    ^getSignedFile/?$  controllers/getSignedFile_ctrl [NC,L]
+    RewriteRule    ^payment-status-check/?$  controllers/payment-status-check-ctrl [NC,L]
+    RewriteRule    ^Invoice_pdf/?$  controllers/Kyc_File_Invoice_pdf [NC,L] 
+  	RewriteRule    ^Pan_image/?$  controllers/Kyc_File_Pan_image [NC,L] 
+  	RewriteRule    ^Current_Address_image/?$  controllers/Kyc_File_Current_Address_image [NC,L] 
+  	RewriteRule    ^Agreement_File/?$  controllers/Kyc_File_Agreement_File [NC,L]
+  
+    RewriteRule    ^get-image/?$  controllers/get_file [NC,L] 
+  
+  
+  	RewriteRule    ^checkEmail/?$  controllers/checkEmail_ctrl [NC,L]
+  	RewriteRule    ^userSignup/?$  controllers/userSignup_ctrl [NC,L]
+  	RewriteRule    ^resetPwd/?$  controllers/resetPwd_ctrl [NC,L]
+  
+    RewriteRule    ^trade-log-file/?$  controllers/Log_File_Details.php [NC,L]
+  
+    RewriteRule    ^kra-log-file/?$  controllers/Kra_Log_File_Details.php [NC,L]
+  
+    RewriteRule    ^Rationale-Auto-Mail_Log/?$  controllers/Rationale_Auto_Mail_Log_File_Details.php [NC,L]
+  
+    RewriteRule    ^message-Log/?$  controllers/Message_Log_File_Details.php [NC,L]
+  
+  	RewriteRule    ^invoice-Log/?$  controllers/Invoice_Log_File_Details.php [NC,L]
+  	
+  	RewriteRule    ^term-and-condition-Log/?$  controllers/Term_And_Condition_Log_File_Details.php [NC,L]
+  
+    RewriteRule    ^userlogin/?$  controllers/userlogin_ctrl [NC,L]
+  
+    RewriteRule    ^qry_submit_ctrl/?$  controllers/qry_submit_ctrl [NC,L]
+  
+  
+</IfModule>

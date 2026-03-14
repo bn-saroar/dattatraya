@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Premium Forex Trading Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #5265b9ff 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            /* --success-gradient: #ffd700; */
+            --gold-gradient: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+            /* --dark-bg: #680e30ff; */
+            --dark-bg: rgb(0, 0, 0);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 40%);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-light: #e8eaed;
+            --accent-gold: #ffd700;
+            --accent-blue: #4facfe;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            z-index: -2;
+            opacity: 0.1;
+        }
+
+
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        /* Glass morphism containers */
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px var(--shadow-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        }
+
+        .glass-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px var(--shadow-color);
+        }
+
+        .glass-containers {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--glass-border);
+            box-shadow: 0 -8px 32px var(--shadow-color);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: var(--primary-gradient);
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+            padding: 3rem 2rem;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        .hero-image {
+            border-radius: 20px;
+            transition: all 0.5s ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-title {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .trading-volume {
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            font-size: 1.3em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Premium Section */
+        .premium-title {
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: 800;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .premium-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+        }
+
+        .content-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            border-bottom: none;
+            padding: 3rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary-gradient);
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-container:hover {
+            /* transform: scale(1.02); */
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .video-container iframe {
+            border-radius: 20px;
+            /* transition: all 0.3s ease; */
+        }
+
+        /* Premium Alert */
+        .premium-alert {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .premium-alert::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--accent-gold);
+        }
+
+        /* Modern Buttons */
+        .btn-modern {
+            background: var(--success-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1.2rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn-modern:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline-modern {
+            background: transparent;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold-gradient);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-outline-modern:hover::before {
+            left: 0;
+        }
+
+        .btn-outline-modern:hover {
+            color: var(--dark-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            background: #000;
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-muted{
+            color: #fff !important;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .stats-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Image styling */
+        .premium-image {
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .premium-image:hover {
+            /* transform: scale(1.02); */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.05), transparent);
+        }
+
+
+        .cta-title {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Enhanced Animations */
+        .animate-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-in {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .premium-title {
+                font-size: 2rem;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+
+            .content-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-banner {
+                padding: 2rem 1.5rem;
+            }
+
+            .stats-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .stats-card i {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 425px) {
+            .premium-alert {
+                display: block !important;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .premium-title {
+                font-size: 1.6rem;
+            }
+
+            .btn-modern {
+                padding: 1rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .stats-card h5 {
+                font-size: 1rem;
+            }
+
+            .stats-card small {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Pulse animation for accent elements */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero-header{
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .hero-header h1, h2{
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero-header">
+            <h1>Premium Content</h1>
+            <h2>Mr. X's contents</h2>
+        </div>
+        <!-- Hero Banner -->
+        <div class="hero-banner glass-container animate-fade-in">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop"
+                        class="img-fluid hero-image" alt="Forex Trading Dashboard">
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3">
+                        <h1 class="hero-title mb-4 animate-slide-in">Delta Forex Academy</h1>
+                        <p class="lead mb-4 animate-slide-in"
+                            style="color: rgba(255, 255, 255, 0.95); font-size: 1.2rem; line-height: 1.7; animation-delay: 0.2s;">
+                            Master the art of currency trading on the world's largest financial market.
+                            Join millions of traders in a market that processes over
+                            <span class="trading-volume pulse-animation">$7 trillion</span> daily as of 2024.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Content Section -->
+        <section class="premium-section mt-5">
+            <div class="content-card animate-fade-in">
+                <div class="text-center mb-5">
+                    <h2 class="premium-title">Premium Trading Hub</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 mb-5">
+                        <p class="lead" style="font-size: 1.1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.9);">
+                            Welcome to our premium Forex trading content! Here, you will find exclusive resources
+                            designed to enhance your trading skills and knowledge. Whether you are a beginner or an
+                            experienced
+                            trader, our premium content offers valuable insights, strategies, and tools to help you
+                            succeed in
+                            the Forex market.
+                        </p>
+                    </div>
+
+                    <div class="col-md-12 mb-5">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/OpTLs-86qwQ?si=CNRUPK5mnMdmnFYO" frameborder="0"
+                                width="100%" height="500"
+                                allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen style="border-radius: 20px; display: block; margin: 0 auto; "></iframe>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mb-5">
+                        <p class="lead" style="font-size: 1.1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.9);">
+                            Our comprehensive approach combines theoretical knowledge with practical application.
+                            Through
+                            detailed analysis, real-time market insights, and proven trading strategies, we empower you
+                            to make informed decisions in the dynamic world of currency trading.
+                        </p>
+                    </div>
+
+                    <div class="col-md-12 mb-5">
+                        <div class="text-center">
+                            <img class="premium-image"
+                                src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800&h=400&fit=crop"
+                                style="width: 100%; max-height: 400px; object-fit: cover;" alt="Trading Analysis">
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mb-5">
+                        <p class="lead" style="font-size: 1.1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.9);">
+                            Take advantage of our cutting-edge tools and resources that have been crafted by industry
+                            experts with decades of trading experience. From risk management techniques to advanced
+                            technical analysis, we provide everything you need to excel in forex trading.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-12 mb-4">
+                        <div class="premium-alert d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-2" style="color: white;">
+                                    <i class="fas fa-file-pdf me-2" style="color: var(--accent-gold);"></i>
+                                    Complete Trading Guide PDF
+                                </h5>
+                                <p class="mb-0" style="color: rgba(255, 255, 255, 0.9);">
+                                    200+ pages of comprehensive trading knowledge
+                                </p>
+                            </div>
+                            <a href="pdf.php" class="btn btn-outline-modern">
+                                <i class="fa-solid fa-file-pdf"></i> Open PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Call to Action Section -->
+    <div class="cta-section">
+        <div class="container">
+            <div class="text-center">
+                <h3 class="cta-title mb-4">
+                    <i class="fas fa-rocket me-3"></i>Ready to Transform Your Trading?
+                </h3>
+                <p class="lead mb-5"
+                    style="color: rgba(255, 255, 255, 0.9); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                    Subscribe now to access all premium content and take your Forex trading skills to the next level!
+                </p>
+
+                <!-- Content Stats -->
+                <div class="row justify-content-center mb-5">
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="stats-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h5 class="mb-1 text-white">5+ Sections</h5>
+                            <small class="text-muted">Trading Calculators & Checklists</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="stats-card">
+                            <i class="fas fa-file-pdf"></i>
+                            <h5 class="mb-1 text-white">10+ PDFs</h5>
+                            <small class="text-muted">Guides & Strategies</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="stats-card">
+                            <i class="fas fa-video"></i>
+                            <h5 class="mb-1 text-white">20+ Videos</h5>
+                            <small class="text-muted">Tutorials & Analysis</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <div class="stats-card">
+                            <i class="fas fa-users"></i>
+                            <h5 class="mb-1 text-white">24/7 Support</h5>
+                            <small class="text-muted">Expert Community</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="#" class="btn btn-modern pulse-animation">
+                        <i class="fas fa-crown me-2"></i>Get Premium Access
+                    </a>
+                    <a href="#" class="btn btn-outline-modern">
+                        <i class="fas fa-play me-2"></i>Watch Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
